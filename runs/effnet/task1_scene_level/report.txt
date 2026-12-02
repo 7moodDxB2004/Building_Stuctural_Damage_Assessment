@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+       Pixel      0.792     0.814     0.803       962
+      Object      0.909     0.837     0.872       965
+   Structure      0.906     0.948     0.926      1070
+
+    accuracy                          0.869      2997
+   macro avg      0.869     0.866     0.867      2997
+weighted avg      0.870     0.869     0.869      2997

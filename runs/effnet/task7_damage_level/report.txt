@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+   No damage      0.608     0.660     0.633        94
+       Minor      0.417     0.591     0.489        93
+    Moderate      0.465     0.510     0.486       104
+       Heavy      0.800     0.580     0.672       207
+
+    accuracy                          0.582       498
+   macro avg      0.572     0.585     0.570       498
+weighted avg      0.622     0.582     0.592       498

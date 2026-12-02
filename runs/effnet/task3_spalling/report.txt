@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+    Spalling      0.850     0.805     0.827       527
+Non-spalling      0.695     0.758     0.725       310
+
+    accuracy                          0.787       837
+   macro avg      0.772     0.781     0.776       837
+weighted avg      0.793     0.787     0.789       837

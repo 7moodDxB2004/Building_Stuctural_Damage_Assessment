@@ -1,0 +1,58 @@
+[
+ {
+  "task": 1,
+  "title": "Scene level",
+  "test_images": 2997,
+  "accuracy": 0.8692025358692025,
+  "macro_f1": 0.8669148814327391
+ },
+ {
+  "task": 2,
+  "title": "Damage state",
+  "test_images": 1460,
+  "accuracy": 0.7938356164383562,
+  "macro_f1": 0.7936729049320654
+ },
+ {
+  "task": 3,
+  "title": "Spalling condition",
+  "test_images": 837,
+  "accuracy": 0.7873357228195937,
+  "macro_f1": 0.7759096816114359
+ },
+ {
+  "task": 4,
+  "title": "Material type",
+  "test_images": 979,
+  "accuracy": 0.9193054136874361,
+  "macro_f1": 0.8898911596586014
+ },
+ {
+  "task": 5,
+  "title": "Collapse mode",
+  "test_images": 146,
+  "accuracy": 0.6095890410958904,
+  "macro_f1": 0.5695179330933259
+ },
+ {
+  "task": 6,
+  "title": "Component type",
+  "test_images": 579,
+  "accuracy": 0.6753022452504318,
+  "macro_f1": 0.544752625921457
+ },
+ {
+  "task": 7,
+  "title": "Damage level",
+  "test_images": 498,
+  "accuracy": 0.5823293172690763,
+  "macro_f1": 0.5700123474466239
+ },
+ {
+  "task": 8,
+  "title": "Damage type",
+  "test_images": 492,
+  "accuracy": 0.516260162601626,
+  "macro_f1": 0.46432063304328236
+ }
+]

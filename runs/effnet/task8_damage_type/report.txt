@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+   No damage      0.570     0.402     0.471       132
+    Flexural      0.250     0.370     0.298        46
+       Shear      0.810     0.614     0.698       215
+    Combined      0.310     0.525     0.390        99
+
+    accuracy                          0.516       492
+   macro avg      0.485     0.478     0.464       492
+weighted avg      0.592     0.516     0.538       492

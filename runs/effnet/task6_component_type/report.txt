@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+        Beam      0.500     0.583     0.538        60
+      Column      0.797     0.615     0.694       205
+        Wall      0.163     0.163     0.163        49
+       Other      0.735     0.838     0.783       265
+
+    accuracy                          0.675       579
+   macro avg      0.549     0.550     0.545       579
+weighted avg      0.684     0.675     0.674       579

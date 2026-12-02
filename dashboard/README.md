@@ -14,29 +14,30 @@ It shows the console output live while the command runs. When it finishes, it tu
 1. Copy this whole `dashboard` folder **into the repo folder**, next to `predict.py`:
 
 ```
--Classification-of-Images-for-Building-Damage-Assessment\
+Building_Stuctural_Damage_Assessment\
     .venv\
     data\
     runs\effnet\...
     predict.py
+    ...
     dashboard\          <-- here
         app.py
         start_dashboard.bat
         ...
 ```
 
-2. Install Flask into the same virtual environment that already has TensorFlow:
+2. Install Flask into the same virtual environment that already has TensorFlow, one level before this dashboard's directory:
 
-```
+```bash
 .venv\Scripts\activate
-pip install flask
+pip install -r requirements.txt
 ```
 
 ## Run it
 
 Double-click `dashboard\start_dashboard.bat`, or from the repo folder run:
 
-```
+```bash
 .venv\Scripts\activate
 python dashboard\app.py
 ```
@@ -71,7 +72,7 @@ The logo (a drone scanning a building) is in `dashboard/logo/` as `logo.svg` and
 ## Options
 
 ```
-python dashboard\app.py --runs-dir runs/effnet      # which trained models to use
+python dashboard\app.py --runs-dir runs/effnet       # which trained models to use
 python dashboard\app.py --port 8000                  # different port
 python dashboard\app.py --python C:\path\python.exe  # Python that has TensorFlow
 python dashboard\app.py --simulate                   # fake results, for UI testing only
