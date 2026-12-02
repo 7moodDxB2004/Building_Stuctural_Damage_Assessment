@@ -3,7 +3,7 @@
 A web dashboard for the **Drone-Based Building Condition Surveillance System** (Capstone II).
 You upload a drone image or video. The dashboard runs the project's ML command:
 
-```
+```bash
 python predict.py --runs-dir runs/effnet <image>
 ```
 
@@ -11,7 +11,9 @@ It shows the console output live while the command runs. When it finishes, it tu
 
 ## Setup (once)
 
-1. Copy this whole `dashboard` folder **into the repo folder**, next to `predict.py`:
+1. For video uploads, make sure FFmpeg is installed on the system and added to the path:
+
+2. Install Flask into the same virtual environment that already has TensorFlow, one level before this dashboard's directory:
 
 ```
 Building_Stuctural_Damage_Assessment\
@@ -25,8 +27,6 @@ Building_Stuctural_Damage_Assessment\
         start_dashboard.bat
         ...
 ```
-
-2. Install Flask into the same virtual environment that already has TensorFlow, one level before this dashboard's directory:
 
 ```bash
 .venv\Scripts\activate
@@ -71,7 +71,7 @@ The logo (a drone scanning a building) is in `dashboard/logo/` as `logo.svg` and
 
 ## Options
 
-```
+```bash
 python dashboard\app.py --runs-dir runs/effnet       # which trained models to use
 python dashboard\app.py --port 8000                  # different port
 python dashboard\app.py --python C:\path\python.exe  # Python that has TensorFlow
