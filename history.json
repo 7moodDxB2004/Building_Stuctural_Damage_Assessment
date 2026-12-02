@@ -1,0 +1,1809 @@
+[
+ {
+  "id": "51e3502316",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-001.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-001.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Pixel",
+    "confidence": 0.83,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Undamaged",
+    "confidence": 0.92,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.57,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Steel",
+    "confidence": 0.61,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Partial collapse",
+    "confidence": 0.8,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Beam",
+    "confidence": 0.42,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Heavy",
+    "confidence": 0.42,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Shear",
+    "confidence": 0.85,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Partial collapse",
+    "Damage level: Heavy",
+    "Spalling detected",
+    "Damage type: Shear"
+   ],
+   "low_confidence": [
+    "Spalling condition",
+    "Component type",
+    "Damage level"
+   ],
+   "average_confidence": 0.6775
+  }
+ },
+ {
+  "id": "53dc9509ba",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-002.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-002.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Object",
+    "confidence": 0.78,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Undamaged",
+    "confidence": 0.88,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.59,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Steel",
+    "confidence": 0.99,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Partial collapse",
+    "confidence": 0.39,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Wall",
+    "confidence": 0.52,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "No damage",
+    "confidence": 0.82,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "No damage",
+    "confidence": 0.96,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Partial collapse",
+    "Spalling detected"
+   ],
+   "low_confidence": [
+    "Spalling condition",
+    "Collapse mode",
+    "Component type"
+   ],
+   "average_confidence": 0.74125
+  }
+ },
+ {
+  "id": "6cca2273c5",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-003.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-003.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Structure",
+    "confidence": 0.89,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.96,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.71,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.87,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Full collapse",
+    "confidence": 0.79,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Beam",
+    "confidence": 0.47,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "No damage",
+    "confidence": 0.64,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Flexural",
+    "confidence": 0.8,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Full collapse",
+    "Damage state: Damaged",
+    "Spalling detected"
+   ],
+   "low_confidence": [
+    "Component type"
+   ],
+   "average_confidence": 0.76625
+  }
+ },
+ {
+  "id": "2b6c815d1a",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-004.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-004.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Object",
+    "confidence": 0.59,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.79,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.9,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.64,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Non-collapse",
+    "confidence": 0.94,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Other",
+    "confidence": 0.73,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Heavy",
+    "confidence": 0.36,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Combined",
+    "confidence": 0.51,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Damage level: Heavy",
+    "Damage state: Damaged",
+    "Spalling detected",
+    "Damage type: Combined"
+   ],
+   "low_confidence": [
+    "Scene level",
+    "Damage level",
+    "Damage type"
+   ],
+   "average_confidence": 0.6825
+  }
+ },
+ {
+  "id": "bac221ed97",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-005.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-005.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Pixel",
+    "confidence": 0.43,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Undamaged",
+    "confidence": 0.79,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.69,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.87,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Non-collapse",
+    "confidence": 0.44,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Wall",
+    "confidence": 0.61,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Moderate",
+    "confidence": 0.65,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Combined",
+    "confidence": 0.86,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "medium",
+   "title": "Medium priority \u2014 schedule an inspection",
+   "reasons": [
+    "Damage level: Moderate",
+    "Spalling detected",
+    "Damage type: Combined"
+   ],
+   "low_confidence": [
+    "Scene level",
+    "Collapse mode"
+   ],
+   "average_confidence": 0.6675
+  }
+ },
+ {
+  "id": "bb2cd0b8c7",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-006.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-006.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Pixel",
+    "confidence": 0.81,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Undamaged",
+    "confidence": 0.81,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.7,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Steel",
+    "confidence": 0.79,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Non-collapse",
+    "confidence": 0.6,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Other",
+    "confidence": 0.73,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Moderate",
+    "confidence": 0.9,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Flexural",
+    "confidence": 0.82,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "medium",
+   "title": "Medium priority \u2014 schedule an inspection",
+   "reasons": [
+    "Damage level: Moderate",
+    "Spalling detected"
+   ],
+   "low_confidence": [],
+   "average_confidence": 0.77
+  }
+ },
+ {
+  "id": "37419e03ba",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-007.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-007.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Object",
+    "confidence": 0.92,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Undamaged",
+    "confidence": 0.74,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.98,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.71,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Non-collapse",
+    "confidence": 0.87,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Other",
+    "confidence": 0.83,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Minor",
+    "confidence": 0.88,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Shear",
+    "confidence": 0.52,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "medium",
+   "title": "Medium priority \u2014 schedule an inspection",
+   "reasons": [
+    "Spalling detected",
+    "Damage type: Shear"
+   ],
+   "low_confidence": [
+    "Damage type"
+   ],
+   "average_confidence": 0.80625
+  }
+ },
+ {
+  "id": "620d6622e1",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-008.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-008.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Pixel",
+    "confidence": 0.54,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.61,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Non-spalling",
+    "confidence": 0.59,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.61,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Partial collapse",
+    "confidence": 0.72,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Column",
+    "confidence": 0.78,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "No damage",
+    "confidence": 0.37,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Shear",
+    "confidence": 0.73,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Partial collapse",
+    "Damage state: Damaged",
+    "Damage type: Shear"
+   ],
+   "low_confidence": [
+    "Scene level",
+    "Spalling condition",
+    "Damage level"
+   ],
+   "average_confidence": 0.61875
+  }
+ },
+ {
+  "id": "94e44b7fc1",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-009.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-009.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Pixel",
+    "confidence": 0.61,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Undamaged",
+    "confidence": 0.56,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Non-spalling",
+    "confidence": 0.7,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Steel",
+    "confidence": 0.75,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Partial collapse",
+    "confidence": 0.77,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Other",
+    "confidence": 0.4,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "No damage",
+    "confidence": 0.79,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Flexural",
+    "confidence": 0.38,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Partial collapse"
+   ],
+   "low_confidence": [
+    "Damage state",
+    "Component type",
+    "Damage type"
+   ],
+   "average_confidence": 0.62
+  }
+ },
+ {
+  "id": "f0153cccc7",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-010.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-010.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Pixel",
+    "confidence": 0.92,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.87,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.91,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Steel",
+    "confidence": 0.56,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Full collapse",
+    "confidence": 0.81,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Beam",
+    "confidence": 0.98,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Heavy",
+    "confidence": 0.47,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Combined",
+    "confidence": 0.83,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Full collapse",
+    "Damage level: Heavy",
+    "Damage state: Damaged",
+    "Spalling detected",
+    "Damage type: Combined"
+   ],
+   "low_confidence": [
+    "Material type",
+    "Damage level"
+   ],
+   "average_confidence": 0.79375
+  }
+ },
+ {
+  "id": "25f2843482",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-011.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-011.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Object",
+    "confidence": 0.86,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Undamaged",
+    "confidence": 0.82,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Non-spalling",
+    "confidence": 0.83,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.71,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Partial collapse",
+    "confidence": 0.47,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Beam",
+    "confidence": 0.61,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Heavy",
+    "confidence": 0.85,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "No damage",
+    "confidence": 0.81,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Partial collapse",
+    "Damage level: Heavy"
+   ],
+   "low_confidence": [
+    "Collapse mode"
+   ],
+   "average_confidence": 0.745
+  }
+ },
+ {
+  "id": "fcf566056c",
+  "image": "20261105-233420_9b9959_14047047-sd_960_540_30fps_frame-012.jpg",
+  "source": "14047047-sd_960_540_30fps.mp4",
+  "original_name": "14047047-sd_960_540_30fps_frame-012.jpg",
+  "time": "2026-11-05T23:34:40",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Structure",
+    "confidence": 0.96,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.57,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.79,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Steel",
+    "confidence": 0.58,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Full collapse",
+    "confidence": 0.48,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Column",
+    "confidence": 0.3,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Heavy",
+    "confidence": 0.9,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Shear",
+    "confidence": 0.8,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Full collapse",
+    "Damage level: Heavy",
+    "Damage state: Damaged",
+    "Spalling detected",
+    "Damage type: Shear"
+   ],
+   "low_confidence": [
+    "Damage state",
+    "Material type",
+    "Collapse mode",
+    "Component type"
+   ],
+   "average_confidence": 0.6725
+  }
+ },
+ {
+  "id": "4627a85eff",
+  "image": "20261105-233322_095038_WhatsApp_Image_2026-11-05_at_9.31.30_PM.jpeg",
+  "source": null,
+  "original_name": "WhatsApp_Image_2026-11-05_at_9.31.30_PM.jpeg",
+  "time": "2026-11-05T23:33:26",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Structure",
+    "confidence": 0.55,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.9,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.65,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.91,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Partial collapse",
+    "confidence": 0.84,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Other",
+    "confidence": 0.81,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Heavy",
+    "confidence": 0.43,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Flexural",
+    "confidence": 0.66,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Partial collapse",
+    "Damage level: Heavy",
+    "Damage state: Damaged",
+    "Spalling detected"
+   ],
+   "low_confidence": [
+    "Scene level",
+    "Damage level"
+   ],
+   "average_confidence": 0.71875
+  }
+ },
+ {
+  "id": "81f68cd7fd",
+  "image": "20261105-232806_14cb3a_WhatsApp_Image_2026-11-05_at_9.26.23_PM.jpeg",
+  "source": null,
+  "original_name": "WhatsApp_Image_2026-11-05_at_9.26.23_PM.jpeg",
+  "time": "2026-11-05T23:28:09",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Object",
+    "confidence": 0.58,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.69,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Spalling",
+    "confidence": 0.81,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.72,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Partial collapse",
+    "confidence": 0.86,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Other",
+    "confidence": 0.67,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Minor",
+    "confidence": 0.44,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Combined",
+    "confidence": 0.48,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Partial collapse",
+    "Damage state: Damaged",
+    "Spalling detected",
+    "Damage type: Combined"
+   ],
+   "low_confidence": [
+    "Scene level",
+    "Damage level",
+    "Damage type"
+   ],
+   "average_confidence": 0.65625
+  }
+ },
+ {
+  "id": "dff3264ce0",
+  "image": "20261105-232657_3ecfa7_WhatsApp_Image_2026-11-05_at_9.33.27_PM.jpeg",
+  "source": null,
+  "original_name": "WhatsApp_Image_2026-11-05_at_9.33.27_PM.jpeg",
+  "time": "2026-11-05T23:27:01",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Pixel",
+    "confidence": 0.59,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.91,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Non-spalling",
+    "confidence": 0.81,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Other",
+    "confidence": 0.77,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Non-collapse",
+    "confidence": 0.82,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Column",
+    "confidence": 0.83,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "No damage",
+    "confidence": 0.47,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Shear",
+    "confidence": 0.62,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "medium",
+   "title": "Medium priority \u2014 schedule an inspection",
+   "reasons": [
+    "Damage state: Damaged",
+    "Damage type: Shear"
+   ],
+   "low_confidence": [
+    "Scene level",
+    "Damage level"
+   ],
+   "average_confidence": 0.7275
+  }
+ },
+ {
+  "id": "9cae974a9f",
+  "image": "20261105-232610_8bfbad_images.jpg",
+  "source": null,
+  "original_name": "images.jpg",
+  "time": "2026-11-05T23:26:13",
+  "runs_dir": "runs/effnet",
+  "mode": "simulation",
+  "predictions": [
+   {
+    "task": "Scene level",
+    "number": 1,
+    "label": "Object",
+    "confidence": 0.87,
+    "classes": [
+     "Pixel",
+     "Object",
+     "Structure"
+    ]
+   },
+   {
+    "task": "Damage state",
+    "number": 2,
+    "label": "Damaged",
+    "confidence": 0.94,
+    "classes": [
+     "Damaged",
+     "Undamaged"
+    ]
+   },
+   {
+    "task": "Spalling condition",
+    "number": 3,
+    "label": "Non-spalling",
+    "confidence": 0.79,
+    "classes": [
+     "Spalling",
+     "Non-spalling"
+    ]
+   },
+   {
+    "task": "Material type",
+    "number": 4,
+    "label": "Steel",
+    "confidence": 0.8,
+    "classes": [
+     "Steel",
+     "Other"
+    ]
+   },
+   {
+    "task": "Collapse mode",
+    "number": 5,
+    "label": "Full collapse",
+    "confidence": 0.77,
+    "classes": [
+     "Non-collapse",
+     "Partial collapse",
+     "Full collapse"
+    ]
+   },
+   {
+    "task": "Component type",
+    "number": 6,
+    "label": "Column",
+    "confidence": 0.6,
+    "classes": [
+     "Beam",
+     "Column",
+     "Wall",
+     "Other"
+    ]
+   },
+   {
+    "task": "Damage level",
+    "number": 7,
+    "label": "Minor",
+    "confidence": 0.65,
+    "classes": [
+     "No damage",
+     "Minor",
+     "Moderate",
+     "Heavy"
+    ]
+   },
+   {
+    "task": "Damage type",
+    "number": 8,
+    "label": "Flexural",
+    "confidence": 0.69,
+    "classes": [
+     "No damage",
+     "Flexural",
+     "Shear",
+     "Combined"
+    ]
+   }
+  ],
+  "assessment": {
+   "level": "high",
+   "title": "High priority \u2014 inspect urgently",
+   "reasons": [
+    "Collapse mode: Full collapse",
+    "Damage state: Damaged"
+   ],
+   "low_confidence": [],
+   "average_confidence": 0.76375
+  }
+ }
+]

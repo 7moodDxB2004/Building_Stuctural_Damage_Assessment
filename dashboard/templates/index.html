@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Condition Surveillance</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236B46FF'/%3E%3Cstop offset='1' stop-color='%230BB5D1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M24 26 L18 52 H46 L40 26Z' fill='%23fff' opacity='.28'/%3E%3Crect x='20' y='34' width='24' height='18' rx='2' fill='%23fff'/%3E%3Cpath d='M17 12h10M37 12h10M22 12v4M42 12v4' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='22' y='15' width='20' height='8' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4FB; --surface:#FFFFFF; --surface-2:#FAF9FE; --line:#E8E5F3; --line-2:#D8D2EE;
+  --ink:#16122E; --ink-2:#46416A; --ink-3:#7D789C;
+  --violet:#6B46FF; --violet-2:#8F70FF; --violet-soft:#F0ECFF; --violet-ink:#4A2ED8;
+  --coral:#FF5A5F; --coral-soft:#FFEDED; --amber:#EDA31A; --amber-soft:#FFF6E1;
+  --cyan:#0BB5D1; --cyan-soft:#E2F8FC; --green:#14A673; --green-soft:#E2F6EE;
+  --radius:20px; --shadow:0 1px 2px rgba(22,18,46,.04),0 12px 32px -16px rgba(22,18,46,.14);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.muted{color:var(--ink-3)}
+.hidden{display:none!important}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ================= top bar ================= */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1440px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand svg.logo{flex:none;filter:drop-shadow(0 8px 14px rgba(107,70,255,.35))}
+.brand h1{font-size:16.5px;margin:0;font-weight:800;letter-spacing:-.015em;white-space:nowrap}
+.brand p{margin:0;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.tabs{display:flex;gap:4px;margin-left:auto;background:var(--bg);padding:4px;border-radius:14px;border:1px solid var(--line)}
+.tab{border:0;background:transparent;padding:8px 15px;border-radius:10px;font-weight:600;color:var(--ink-2);display:flex;gap:7px;align-items:center;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{background:var(--surface);color:var(--violet-ink);box-shadow:0 1px 3px rgba(22,18,46,.1)}
+.tab .count{background:var(--violet-soft);color:var(--violet-ink);font-size:11px;padding:0 7px;border-radius:99px}
+.status{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+.status.live .dot{background:var(--green);box-shadow:0 0 0 4px var(--green-soft);animation:pulse 2s infinite}
+.status.sim{background:var(--amber-soft);border-color:#F3D48F;color:#7F5400}
+.status.sim .dot{background:var(--amber)}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(20,166,115,.08)}}
+
+main{max-width:1440px;margin:0 auto;padding:24px 28px 56px}
+.sim-banner{background:var(--amber-soft);border:1px solid #F3D48F;color:#6E4A00;border-radius:14px;padding:11px 15px;font-size:13px;margin-bottom:20px}
+
+/* ================= hero ================= */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:30px 34px;margin-bottom:24px;
+  background:radial-gradient(1200px 300px at 85% -40%,rgba(11,181,209,.22),transparent 60%),
+             radial-gradient(800px 320px at 0% 120%,rgba(255,90,95,.12),transparent 60%),
+             linear-gradient(120deg,#6B46FF 0%,#7D57FF 45%,#5B3CF0 100%);
+  color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center;box-shadow:0 24px 48px -28px rgba(91,60,240,.7)}
+.hero h2{margin:0;font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:800;max-width:620px}
+.hero p{margin:10px 0 0;color:rgba(255,255,255,.82);max-width:560px;font-size:14.5px}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px;max-width:760px}
+.hk{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.hk .v{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hk .k{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:3px}
+.hero-art{justify-self:end;width:300px;height:220px}
+.hero-art .beam{animation:beam 3.2s ease-in-out infinite;transform-origin:150px 60px}
+.hero-art .drone{animation:hover 3.2s ease-in-out infinite}
+.hero-art .scanline{animation:scanY 3.2s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-6px)}}
+@keyframes beam{50%{opacity:.55}}
+@keyframes scanY{0%,100%{transform:translateY(0)}50%{transform:translateY(70px)}}
+
+/* ================= cards ================= */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px 0}
+.card-h h3{font-size:15px;margin:0;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.card-h h3 .n{width:24px;height:24px;border-radius:8px;background:var(--violet-soft);color:var(--violet-ink);display:grid;place-items:center;font-size:12px}
+.card-b{padding:18px 22px 22px}
+
+.analyze{display:grid;grid-template-columns:390px minmax(0,1fr);gap:24px;align-items:start}
+.left{display:flex;flex-direction:column;gap:24px;position:sticky;top:88px}
+
+/* upload */
+.drop{display:block;border:2px dashed var(--line-2);border-radius:16px;background:var(--surface-2);padding:28px 18px;text-align:center;transition:.18s;cursor:pointer;position:relative}
+.drop:hover,.drop.over{border-color:var(--violet);background:var(--violet-soft)}
+.drop.over{transform:scale(1.01)}
+.drop .ic{width:52px;height:52px;border-radius:16px;margin:0 auto 12px;background:linear-gradient(135deg,var(--violet),var(--violet-2));display:grid;place-items:center;color:#fff;box-shadow:0 10px 20px -10px rgba(107,70,255,.8)}
+.drop strong{display:block;font-size:14.5px}
+.drop span{font-size:12px;color:var(--ink-3)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.queue{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.qitem{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.qitem img{width:100%;height:100%;object-fit:cover;display:block}
+.qitem .vid{width:100%;height:100%;display:grid;place-items:center;font-size:11px;color:var(--ink-2);text-align:center;padding:4px;background:var(--cyan-soft)}
+.qitem .qn{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(22,18,46,.78));color:#fff;font-size:10px;padding:12px 6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem button{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(22,18,46,.7);color:#fff;font-size:12px;line-height:20px;padding:0}
+.qadd{aspect-ratio:1;border-radius:12px;border:1.5px dashed var(--line-2);display:grid;place-items:center;color:var(--violet);font-size:22px;cursor:pointer;background:var(--surface-2)}
+.qadd:hover{border-color:var(--violet);background:var(--violet-soft)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2)}
+.field select,.field input{border:1px solid var(--line);border-radius:10px;padding:6px 9px;background:var(--surface);min-width:0}
+.field input{width:70px}
+.video-opts{padding:12px 14px;background:var(--cyan-soft);border-radius:12px;display:grid;gap:8px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.15s}
+.btn-primary{background:linear-gradient(135deg,var(--violet),#5A37F0);color:#fff;width:100%;margin-top:18px;font-size:15px;box-shadow:0 12px 24px -12px rgba(107,70,255,.9)}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-primary:disabled{background:#C9C0F7;box-shadow:none;cursor:not-allowed;transform:none;filter:none}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink-2);padding:8px 13px;font-size:13px;border-radius:11px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn-ghost:hover{border-color:var(--violet);color:var(--violet-ink)}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* how it works */
+.how{display:grid;gap:4px}
+.how .st{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:10px 0}
+.how .st + .st{border-top:1px dashed var(--line)}
+.how .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.how b{display:block;font-size:13.5px}
+.how span{font-size:12.5px;color:var(--ink-3)}
+
+/* ================= results ================= */
+.empty{padding:56px 28px;text-align:center}
+.empty h3{margin:18px 0 6px;font-size:20px;letter-spacing:-.015em}
+.empty p{margin:0 auto;max-width:440px;color:var(--ink-3)}
+.chips-row{display:flex;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap}
+.chips-row span{font-size:12px;padding:6px 12px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font-weight:600}
+
+/* scanning state */
+.scan{padding:22px}
+.scan-stage{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/8;background:#100D22}
+.scan-stage img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;filter:saturate(.9)}
+.scan-stage .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(143,112,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(143,112,255,.18) 1px,transparent 1px);background-size:36px 36px}
+.scan-stage .line{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(180deg,transparent,rgba(11,181,209,.35) 85%,rgba(120,240,255,.95));animation:sweep 1.8s cubic-bezier(.45,.05,.55,.95) infinite}
+@keyframes sweep{to{top:100%}}
+.scan-stage .corners i{position:absolute;width:26px;height:26px;border:3px solid #fff;opacity:.9}
+.scan-stage .corners i:nth-child(1){top:14px;left:14px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.scan-stage .corners i:nth-child(2){top:14px;right:14px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+.scan-stage .corners i:nth-child(3){bottom:14px;left:14px;border-right:0;border-top:0;border-radius:0 0 0 6px}
+.scan-stage .corners i:nth-child(4){bottom:14px;right:14px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.scan-stage .badge{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(255,255,255,.95);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.scan-stage .badge i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.scan-meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
+.scan-meta b{font-size:15px}
+.scan-bar{height:8px;border-radius:99px;background:var(--violet-soft);overflow:hidden;margin-top:10px}
+.scan-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:99px;transition:width .4s}
+.scan-tasks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.scan-tasks span{font-size:11.5px;padding:4px 10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-3);transition:.3s}
+.scan-tasks span.on{background:var(--violet-soft);border-color:#D6CCFF;color:var(--violet-ink);font-weight:700}
+
+.error-box{padding:28px}
+.error-box h3{margin:0 0 6px;color:#B4232A}
+.error-box details{margin-top:14px}
+.error-box summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:13px}
+.error-box pre{white-space:pre-wrap;font-size:11.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:260px;overflow:auto;margin:10px 0 0}
+
+/* batch */
+.batch{padding:20px 22px 6px;border-bottom:1px solid var(--line)}
+.batch-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.batch-h h3{font-size:16px;margin:0 4px 0 0;font-weight:800;letter-spacing:-.01em}
+.batch-h .sp{margin-left:auto;display:flex;gap:8px}
+.btable-wrap{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:14px}
+.btable{width:100%;border-collapse:collapse;font-size:13px;min-width:780px}
+.btable th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--line);z-index:1}
+.btable td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.btable tr:last-child td{border-bottom:0}
+.btable tbody tr{cursor:pointer}
+.btable tbody tr:hover td{background:var(--surface-2)}
+.btable tbody tr.active td{background:var(--violet-soft)}
+.btable tbody tr.active td:first-child{box-shadow:inset 3px 0 0 var(--violet)}
+.btable .th{width:54px;height:40px;border-radius:8px;object-fit:cover;display:block;background:var(--bg)}
+.btable .nm{max-width:190px;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.btable .cf{font-size:11px;color:var(--ink-3);margin-left:4px}
+.btable .num{font-variant-numeric:tabular-nums;font-weight:700}
+.navbar{display:flex;align-items:center;gap:10px;padding:16px 22px 0}
+.navbar .pos{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.navbar button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:16px;line-height:1;color:var(--ink-2)}
+.navbar button:hover:not(:disabled){border-color:var(--violet);color:var(--violet-ink)}
+.navbar button:disabled{opacity:.4;cursor:default}
+
+.r-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;padding:20px 22px}
+.photo{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#100D22}
+.photo img{width:100%;height:100%;object-fit:contain;display:block}
+.photo .tag{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.photo .lvltag{position:absolute;left:12px;top:12px;border-radius:9px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.verdict{display:flex;flex-direction:column;gap:14px}
+.priority{border-radius:18px;padding:18px;border:1px solid;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.priority .pic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.priority .lvl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.priority h3{margin:3px 0 8px;font-size:19px;line-height:1.25;letter-spacing:-.015em}
+.priority ul{margin:0;padding-left:17px;font-size:13px}
+.priority.high{background:var(--coral-soft);border-color:#FFCACC;color:#9A1B20}
+.priority.high .pic{background:var(--coral)}
+.priority.medium{background:var(--amber-soft);border-color:#F3D48F;color:#704A00}
+.priority.medium .pic{background:var(--amber)}
+.priority.low{background:var(--green-soft);border-color:#B5E6D1;color:#0C6646}
+.priority.low .pic{background:var(--green)}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ring{width:84px;height:84px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.mini{display:grid;gap:7px}
+.mini div{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);gap:10px}
+.mini b{color:var(--ink);font-variant-numeric:tabular-nums}
+.r-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rule-note{font-size:11.5px;color:var(--ink-3);line-height:1.55}
+
+.groups{padding:0 22px 22px;display:grid;gap:20px}
+.group h4{margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.group h4 i{width:8px;height:8px;border-radius:50%}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.task{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--surface);display:flex;flex-direction:column;gap:10px;transition:.18s}
+.task:hover{border-color:var(--line-2);box-shadow:var(--shadow);transform:translateY(-1px)}
+.task .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.task .name{font-size:12px;font-weight:700;color:var(--ink-3)}
+.task .num{font-size:10.5px;font-weight:700;color:var(--ink-3);background:var(--bg);border-radius:6px;padding:1px 7px}
+.task .label{font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.meter{display:flex;align-items:center;gap:10px}
+.meter .track{flex:1;height:8px;border-radius:99px;background:var(--bg);overflow:hidden}
+.meter .fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.meter .pct{font-weight:800;font-size:14px;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--ink-3);border:1px solid transparent}
+.chip.on{background:var(--violet-soft);color:var(--violet-ink);border-color:#D6CCFF;font-weight:700}
+.task .acc{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:5px;border-top:1px dashed var(--line);padding-top:9px}
+.task .acc.weak{color:#9A6400}
+.task.lowconf{background:linear-gradient(180deg,#FFFBF0,#fff 60%)}
+
+/* ================= model tab ================= */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{padding:20px;display:flex;gap:14px;align-items:center}
+.kpi .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kpi .k{color:var(--ink-3);font-size:12px}
+.model-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.mtable{width:100%;border-collapse:collapse}
+.mtable th{text-align:left;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mtable td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mtable tr.row{cursor:pointer}
+.mtable tr.row:hover td{background:var(--surface-2)}
+.mtable tr.sel td{background:var(--violet-soft)}
+.mtable .n{font-variant-numeric:tabular-nums;text-align:right}
+.hbar{display:flex;align-items:center;gap:8px;min-width:140px}
+.hbar .t{flex:1;height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.hbar .t i{display:block;height:100%;border-radius:99px}
+.hbar span{font-variant-numeric:tabular-nums;font-weight:700;min-width:46px;text-align:right}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.detail img{width:100%;border-radius:14px;border:1px solid var(--line);background:#fff;display:block}
+.detail pre{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto;margin:0}
+.seg{display:flex;gap:4px;background:var(--bg);padding:3px;border-radius:11px;border:1px solid var(--line);width:max-content;max-width:100%;margin-bottom:12px;overflow-x:auto}
+.seg button{border:0;background:transparent;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.seg button.active{background:#fff;color:var(--violet-ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.noart{padding:28px;text-align:center;color:var(--ink-3);border:1px dashed var(--line-2);border-radius:14px;font-size:13px}
+
+/* ================= history ================= */
+.hbar-top{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;border:1px solid var(--line);border-radius:14px;padding:11px 15px;background:var(--surface)}
+.search:focus{outline:2px solid var(--violet-soft);border-color:var(--violet)}
+.filters{display:flex;gap:6px}
+.filters button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.hcard{overflow:hidden;cursor:pointer;transition:.18s;position:relative}
+.hcard:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.hcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--bg)}
+.hcard .b{padding:13px 15px 15px}
+.hcard .t{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcard .s{font-size:12px;color:var(--ink-3);margin-top:2px}
+.hcard .pills{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.hcard .del{position:absolute;top:9px;right:9px;border:0;background:rgba(255,255,255,.92);border-radius:9px;width:30px;height:30px;opacity:0;transition:.15s;display:grid;place-items:center;color:var(--ink-2)}
+.hcard:hover .del{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill.high{background:var(--coral-soft);color:#B4232A}
+.pill.medium{background:var(--amber-soft);color:#855700}
+.pill.low{background:var(--green-soft);color:#0C6646}
+.pill.plain{background:var(--bg);color:var(--ink-3)}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 17px;border-radius:13px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{max-width:1440px;margin:0 auto;padding:0 28px 32px;color:var(--ink-3);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.print-only{display:none}
+
+@media (max-width:1180px){
+  .analyze{grid-template-columns:1fr}
+  .left{position:static}
+  .model-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr}
+  .hero-art{display:none}
+}
+@media (max-width:760px){
+  .topbar-in{flex-wrap:wrap;padding:10px 16px}
+  .tabs{order:3;width:100%;margin-left:0}
+  .tab{flex:1;justify-content:center;padding:8px 6px}
+  .tab .long{display:none}
+  .brand p{display:none}
+  main{padding:16px}
+  footer{padding:0 16px 24px}
+  .hero{padding:22px 20px;border-radius:20px}
+  .hero h2{font-size:22px}
+  .hero-kpis{grid-template-columns:repeat(2,1fr)}
+  .r-head{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{padding:14px;flex-direction:column;align-items:flex-start}
+}
+
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:12px}
+  .topbar,.left,.hero,.navbar,.batch .sp,.r-actions,.sim-banner,#view-model,#view-history,footer,.rule-note{display:none!important}
+  main{padding:0;max-width:none}
+  .analyze{display:block}
+  .card{box-shadow:none;border-color:#ddd}
+  .print-only{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .print-only h1{font-size:20px;margin:0}
+  .print-only p{margin:2px 0 0;color:#555}
+  .task{break-inside:avoid}
+  .tasks{grid-template-columns:repeat(3,1fr)}
+  .r-head{grid-template-columns:1fr 1fr}
+  .btable-wrap{max-height:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable logo: a quadcopter scanning a building -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B55FF"/><stop offset=".6" stop-color="#5B3CF0"/><stop offset="1" stop-color="#0BB5D1"/></linearGradient>
+    <linearGradient id="lg-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF0FF" stop-opacity=".95"/><stop offset="1" stop-color="#7DF0FF" stop-opacity=".1"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="18" fill="url(#lg-bg)"/>
+      <!-- scan beam -->
+      <path d="M28 25 L15 49 H49 L36 25 Z" fill="url(#lg-beam)" opacity=".55"/>
+      <!-- building -->
+      <path d="M17 54 V36 L32 30 L47 36 V54 Z" fill="#fff"/>
+      <rect x="22" y="40" width="5" height="5" rx="1" fill="#6B46FF"/>
+      <rect x="29.5" y="40" width="5" height="5" rx="1" fill="#6B46FF"/>
+      <rect x="37" y="40" width="5" height="5" rx="1" fill="#FF5A5F"/>
+      <rect x="29" y="48" width="6" height="6" rx="1" fill="#6B46FF"/>
+      <!-- scan line -->
+      <path d="M14 46 H50" stroke="#7DF0FF" stroke-width="2" stroke-linecap="round"/>
+      <!-- drone -->
+      <path d="M17 13 H27 M37 13 H47" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M22 13 V17 M42 13 V17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="21" y="16" width="22" height="7" rx="3.5" fill="#fff"/>
+      <circle cx="32" cy="24.5" r="2.6" fill="#FFC53D" stroke="#fff" stroke-width="1.4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="logo" width="46" height="46" role="img" aria-label="Drone inspecting a building"><use href="#logo"/></svg>
+      <div>
+        <h1>Building Condition Surveillance</h1>
+        <p>Drone-based AI damage inspection · Capstone II · HCT</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="analyze">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+        Inspect</button>
+      <button class="tab" data-view="history">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+        History <span class="count" id="hist-count">0</span></button>
+      <button class="tab" data-view="model">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Model<span class="long"> performance</span></span></button>
+    </nav>
+    <div class="status" id="status"><span class="dot"></span><span id="status-text">Connecting…</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="sim-banner hidden" id="sim-banner">
+    <b>Simulation mode.</b> <span id="sim-why">The trained models weren't found</span>, so the results shown are made up. Put the <b>dashboard</b> folder inside the project folder next to <b>predict.py</b> to use the real model.
+  </div>
+
+  <!-- =============================== INSPECT =============================== -->
+  <section id="view-analyze">
+    <div class="hero">
+      <div>
+        <h2>AI-assisted building inspection from drone imagery</h2>
+        <p>Upload drone photos or footage. Eight EfficientNet models classify each image for damage, collapse, spalling, material and structure, then flag which buildings need attention first.</p>
+        <div class="hero-kpis">
+          <div class="hk"><div class="v" id="k-images">0</div><div class="k">Images inspected</div></div>
+          <div class="hk"><div class="v" id="k-high">0</div><div class="k">High-priority findings</div></div>
+          <div class="hk"><div class="v" id="k-conf">–</div><div class="k">Avg. confidence</div></div>
+          <div class="hk"><div class="v" id="k-acc">–</div><div class="k">Mean model accuracy</div></div>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 300 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="h-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CF3FF" stop-opacity=".85"/><stop offset="1" stop-color="#8CF3FF" stop-opacity=".05"/></linearGradient>
+          <linearGradient id="h-bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E6DFFF"/></linearGradient>
+        </defs>
+        <ellipse cx="150" cy="206" rx="120" ry="9" fill="#000" opacity=".12"/>
+        <path class="beam" d="M134 70 L70 200 H230 L166 70 Z" fill="url(#h-beam)" opacity=".8"/>
+        <!-- buildings -->
+        <rect x="40" y="128" width="60" height="78" rx="4" fill="#fff" opacity=".35"/>
+        <path d="M92 206 V112 L150 92 L208 112 V206 Z" fill="url(#h-bld)"/>
+        <g fill="#6B46FF">
+          <rect x="108" y="122" width="16" height="14" rx="2"/><rect x="142" y="122" width="16" height="14" rx="2"/><rect x="176" y="122" width="16" height="14" rx="2" fill="#FF5A5F"/>
+          <rect x="108" y="148" width="16" height="14" rx="2"/><rect x="142" y="148" width="16" height="14" rx="2" opacity=".6"/><rect x="176" y="148" width="16" height="14" rx="2"/>
+          <rect x="140" y="178" width="20" height="28" rx="2"/>
+        </g>
+        <path d="M184 112 l-6 14 l7 6 l-5 12" stroke="#FF5A5F" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="214" y="150" width="50" height="56" rx="4" fill="#fff" opacity=".3"/>
+        <!-- scan line -->
+        <g class="scanline"><path d="M76 118 H224" stroke="#8CF3FF" stroke-width="3" stroke-linecap="round"/><circle cx="76" cy="118" r="4" fill="#8CF3FF"/><circle cx="224" cy="118" r="4" fill="#8CF3FF"/></g>
+        <!-- detection box -->
+        <rect x="168" y="104" width="34" height="48" rx="5" fill="none" stroke="#FFC53D" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <!-- drone -->
+        <g class="drone">
+          <path d="M96 38 H136 M164 38 H204" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M116 38 V50 M184 38 V50" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M116 50 L132 56 M184 50 L168 56" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <rect x="126" y="48" width="48" height="18" rx="9" fill="#fff"/>
+          <circle cx="150" cy="70" r="6" fill="#FFC53D" stroke="#fff" stroke-width="3"/>
+          <circle cx="164" cy="57" r="2.5" fill="#14A673"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="analyze">
+      <div class="left">
+        <div class="card">
+          <div class="card-h"><h3><span class="n">1</span>Upload drone imagery</h3><span class="eyebrow" id="q-count"></span></div>
+          <div class="card-b">
+            <label class="drop" id="drop">
+              <input type="file" id="file" multiple accept="image/*,video/*">
+              <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+              <strong>Drop one or more images here</strong>
+              <span>or click to browse · JPG, PNG, BMP<span id="video-hint">, MP4/MOV video</span></span>
+            </label>
+            <div class="queue" id="queue"></div>
+            <div class="opts">
+              <div class="field" id="runs-field"><span>Model set</span><select id="runs"></select></div>
+              <div class="video-opts hidden" id="video-opts">
+                <div class="field"><span>Take a frame every</span><span><input type="number" id="every" value="2" min="0.5" step="0.5"> s</span></div>
+                <div class="field"><span>Max frames per video</span><input type="number" id="maxf" value="12" min="1" max="60"></div>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="run" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <span>Inspect images</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3><span class="n">2</span>How it works</h3></div>
+          <div class="card-b how">
+            <div class="st"><div class="ic" style="background:var(--cyan-soft);color:var(--cyan)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h4M16 7h4M6 7v3M18 7v3"/><rect x="7" y="9" width="10" height="5" rx="2.5"/><path d="M12 14v3M9 20h6"/></svg></div>
+              <div><b>Capture</b><span>Drone photos, or frames taken from drone video.</span></div></div>
+            <div class="st"><div class="ic" style="background:var(--violet-soft);color:var(--violet)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+              <div><b>Classify</b><span>8 trained EfficientNet models, one per inspection task.</span></div></div>
+            <div class="st"><div class="ic" style="background:var(--coral-soft);color:var(--coral)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+              <div><b>Prioritise</b><span>Each building is flagged high, medium or low priority for inspectors.</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="min-width:0">
+        <div class="print-only">
+          <svg width="46" height="46"><use href="#logo"/></svg>
+          <div><h1>Building Condition Inspection Report</h1>
+          <p>Drone-Based Building Condition Surveillance System · Capstone II · <span id="print-date"></span></p></div>
+        </div>
+        <div class="card" id="results">
+          <div class="empty" id="empty">
+            <svg width="120" height="120" style="border-radius:32px;box-shadow:0 18px 36px -18px rgba(91,60,240,.7)"><use href="#logo"/></svg>
+            <h3>Ready to inspect</h3>
+            <p>Add one or more drone images on the left and press <b>Inspect images</b>. You can keep adding images and compare every building side by side.</p>
+            <div class="chips-row"><span>Damage state</span><span>Damage level</span><span>Damage type</span><span>Collapse mode</span><span>Spalling</span><span>Component</span><span>Material</span><span>Scene</span></div>
+          </div>
+          <div class="scan hidden" id="scan">
+            <div class="scan-stage">
+              <img id="scan-img" alt="">
+              <div class="grid"></div><div class="line"></div>
+              <div class="corners"><i></i><i></i><i></i><i></i></div>
+              <div class="badge"><i></i><span id="scan-badge">Drone scan in progress</span></div>
+            </div>
+            <div class="scan-meta"><div><div class="eyebrow">Analysing</div><b id="stage">Loading AI models…</b></div><span class="muted" id="elapsed" style="font-variant-numeric:tabular-nums">0.0s</span></div>
+            <div class="scan-bar"><i id="scan-fill" style="width:6%"></i></div>
+            <div class="scan-tasks" id="scan-tasks"></div>
+          </div>
+          <div class="error-box hidden" id="errbox"></div>
+          <div id="result-view" class="hidden"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== HISTORY =============================== -->
+  <section id="view-history" class="hidden">
+    <div class="hbar-top">
+      <input class="search" id="hsearch" placeholder="Search by image name or predicted label…">
+      <div class="filters" id="hfilters">
+        <button class="active" data-f="all">All</button>
+        <button data-f="high">High</button>
+        <button data-f="medium">Medium</button>
+        <button data-f="low">Low</button>
+      </div>
+      <button class="btn-ghost" id="hclear">Clear history</button>
+    </div>
+    <div class="hgrid" id="hgrid"></div>
+    <div class="card empty hidden" id="hempty"><svg width="80" height="80" style="border-radius:22px"><use href="#logo"/></svg><h3>No inspections yet</h3><p>Every image you inspect is saved here.</p></div>
+  </section>
+
+  <!-- =============================== MODEL =============================== -->
+  <section id="view-model" class="hidden">
+    <div class="kpis" id="kpis"></div>
+    <div class="model-grid">
+      <div class="card">
+        <div class="card-h">
+          <h3>Test-set results by task</h3>
+          <div class="legend"><span><i style="background:var(--violet)"></i>Accuracy</span><span><i style="background:var(--cyan)"></i>Macro F1</span></div>
+        </div>
+        <div class="card-b" style="padding-top:8px;overflow-x:auto">
+          <table class="mtable" id="mtable"></table>
+          <p class="muted" style="font-size:12px;margin:12px 0 0">Evaluated on images the models never saw during training. Click a task to see its confusion matrix, training curves and classification report.</p>
+        </div>
+      </div>
+      <div class="card detail">
+        <div class="card-h"><h3 id="d-title">Task details</h3></div>
+        <div class="card-b">
+          <div class="seg" id="dseg">
+            <button class="active" data-a="confusion_matrix.png">Confusion matrix</button>
+            <button data-a="curves.png">Training curves</button>
+            <button data-a="report.txt">Report</button>
+          </div>
+          <div id="dbody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Drone-Based Building Condition Surveillance System · CIS-4923 Capstone II</span>
+  <span>Model: EfficientNet · Dataset: PEER Hub ImageNet (φ-Net)</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = v => Math.round(v * 100) + "%";
+
+const GROUPS = [
+  {name:"Damage assessment", color:"var(--coral)", tasks:["Damage state","Damage level","Damage type","Spalling condition","Collapse mode"]},
+  {name:"Structure & scene", color:"var(--cyan)", tasks:["Scene level","Component type","Material type"]},
+];
+const PRIORITY_LABEL = {high:"High priority", medium:"Medium priority", low:"Low priority"};
+const LEVEL_COLOR = {high:"var(--coral)", medium:"var(--amber)", low:"var(--green)"};
+const LEVEL_ICON = {
+  high:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>`,
+  medium:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  low:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>`,
+};
+const TASK_NAMES = ["Scene level","Damage state","Spalling condition","Material type","Collapse mode","Component type","Damage level","Damage type"];
+
+let S = {status:null, queue:[], results:[], current:0, history:[], running:false, log:[], task:1, artifact:"confusion_matrix.png", hfilter:"all"};
+
+/* ------------------------------------------------------------ helpers */
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400); }
+function confColor(c){ return c>=0.8 ? "var(--violet)" : c>=0.6 ? "var(--cyan)" : "var(--amber)"; }
+function accFor(title){ const m=(S.status?.metrics||[]).find(r=>r.title===title); return m ? m.accuracy : null; }
+function fmtTime(iso){ try{ return new Date(iso).toLocaleString([], {dateStyle:"medium", timeStyle:"short"}); }catch{ return iso; } }
+function displayName(r){ return r.source ? r.source + " · " + r.original_name.replace(/^.*_frame-/,"frame ") : r.original_name; }
+function show(id){ ["empty","scan","errbox","result-view"].forEach(x => $("#"+x).classList.toggle("hidden", x!==id)); }
+
+/* ------------------------------------------------------------ tabs */
+$$(".tab").forEach(b => b.onclick = () => showView(b.dataset.view));
+function showView(v){
+  $$(".tab").forEach(b => b.classList.toggle("active", b.dataset.view===v));
+  ["analyze","history","model"].forEach(n => $("#view-"+n).classList.toggle("hidden", n!==v));
+  if(v==="history") renderHistory();
+  if(v==="model") renderModel();
+}
+
+/* ------------------------------------------------------------ status & KPIs */
+async function loadStatus(runs){
+  const r = await fetch("/api/status" + (runs ? "?runs_dir="+encodeURIComponent(runs) : ""));
+  S.status = await r.json();
+  const st = S.status, live = st.mode==="live";
+  $("#status").className = "status " + (live ? "live" : "sim");
+  $("#status-text").textContent = live ? `AI model online · ${st.models_found.length}/8 tasks` : "Simulation mode";
+  $("#sim-banner").classList.toggle("hidden", live);
+  if(!live) $("#sim-why").textContent = st.predict_found ? "No trained models were found in the runs folder" : "predict.py wasn't found next to this dashboard";
+  $("#runs").innerHTML = st.run_dirs.map(d => `<option value="${esc(d)}" ${d===st.runs_dir?"selected":""}>${esc(d.replace(/^runs\//,""))}</option>`).join("");
+  $("#runs-field").classList.toggle("hidden", st.run_dirs.length < 2);
+  if(!st.ffmpeg){ $("#video-hint").textContent = ""; $("#file").accept = "image/*"; }
+  updateKPIs();
+}
+$("#runs").onchange = e => loadStatus(e.target.value);
+
+function updateKPIs(){
+  const H = S.history;
+  $("#k-images").textContent = H.length;
+  $("#k-high").textContent = H.filter(h=>h.assessment.level==="high").length;
+  $("#k-conf").textContent = H.length ? pct(H.reduce((a,h)=>a+h.assessment.average_confidence,0)/H.length) : "–";
+  const M = S.status?.metrics || [];
+  $("#k-acc").textContent = M.length ? pct(M.reduce((a,r)=>a+r.accuracy,0)/M.length) : "–";
+}
+
+/* ------------------------------------------------------------ upload queue */
+const drop = $("#drop"), fileIn = $("#file");
+["dragenter","dragover"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", ev => addFiles(ev.dataTransfer.files));
+fileIn.onchange = () => { addFiles(fileIn.files); fileIn.value = ""; };
+
+function addFiles(list){
+  for(const f of list){
+    const isVid = f.type.startsWith("video/");
+    if(!f.type.startsWith("image/") && !isVid){ toast(`Skipped ${f.name}: not an image`); continue; }
+    if(isVid && !S.status?.ffmpeg){ toast("Videos need ffmpeg installed"); continue; }
+    S.queue.push({file:f, url: isVid ? null : URL.createObjectURL(f), video:isVid});
+  }
+  renderQueue();
+}
+function renderQueue(){
+  $("#queue").innerHTML = S.queue.map((q,i) => `
+    <div class="qitem" title="${esc(q.file.name)}">
+      ${q.video ? `<div class="vid">🎞<br>${esc(q.file.name.slice(0,18))}</div>` : `<img src="${q.url}" alt=""><span class="qn">${esc(q.file.name)}</span>`}
+      <button data-i="${i}" aria-label="Remove">×</button>
+    </div>`).join("") + (S.queue.length ? `<label class="qadd" title="Add more images">+<input type="file" multiple accept="image/*,video/*" class="hidden" id="file-more"></label>` : "");
+  $$("#queue .qitem button").forEach(b => b.onclick = e => { e.preventDefault(); S.queue.splice(+b.dataset.i,1); renderQueue(); });
+  const more = $("#file-more"); if(more) more.onchange = () => addFiles(more.files);
+  $("#q-count").textContent = S.queue.length ? `${S.queue.length} selected` : "";
+  $("#video-opts").classList.toggle("hidden", !S.queue.some(q=>q.video));
+  $("#run").disabled = !S.queue.length || S.running;
+  if(!S.running) $("#run span:last-child").textContent = S.queue.length > 1 ? `Inspect ${S.queue.length} images` : "Inspect image" + (S.queue.length ? "" : "s");
+}
+
+/* ------------------------------------------------------------ run */
+$("#run").onclick = run;
+async function run(){
+  if(!S.queue.length || S.running) return;
+  S.running = true; S.log = [];
+  const btn = $("#run"); btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span><span>Inspecting…</span>`;
+  const first = S.queue.find(q=>q.url);
+  $("#scan-img").src = first ? first.url : "";
+  $("#scan-img").style.visibility = first ? "visible" : "hidden";
+  $("#stage").textContent = "Uploading images…"; $("#scan-fill").style.width = "6%";
+  $("#scan-tasks").innerHTML = TASK_NAMES.map(t=>`<span>${t}</span>`).join("");
+  show("scan"); $("#results").scrollIntoView({behavior:"smooth", block:"start"});
+  const t0 = performance.now(); const tick = setInterval(()=> $("#elapsed").textContent = ((performance.now()-t0)/1000).toFixed(1)+"s", 100);
+  const queueUrls = Object.fromEntries(S.queue.filter(q=>q.url).map(q=>[q.file.name.replace(/[^\w.\-]/g,"_"), q.url]));
+
+  const fd = new FormData();
+  S.queue.forEach(q => fd.append("files", q.file));
+  fd.append("runs_dir", $("#runs").value);
+  fd.append("every_seconds", $("#every").value);
+  fd.append("max_frames", $("#maxf").value);
+
+  let results = [], failed = null, total = S.queue.length, lit = 0;
+  try{
+    const resp = await fetch("/api/predict", {method:"POST", body:fd});
+    if(!resp.ok) throw new Error((await resp.json().catch(()=>({}))).error || resp.statusText);
+    const reader = resp.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    $("#stage").textContent = "Loading the 8 AI models…"; $("#scan-fill").style.width = "14%";
+    while(true){
+      const {value, done} = await reader.read(); if(done) break;
+      buf += dec.decode(value, {stream:true});
+      let i; while((i = buf.indexOf("\n")) >= 0){
+        const line = buf.slice(0,i); buf = buf.slice(i+1);
+        if(!line.trim()) continue;
+        const ev = JSON.parse(line);
+        if(ev.type==="start") total = ev.images;
+        else if(ev.type==="log"){
+          S.log.push(ev.line);
+          if(ev.stream==="prediction"){
+            const spans = $$("#scan-tasks span"); spans[lit % 8]?.classList.add("on"); lit++;
+            if(lit % 8 === 0) setTimeout(()=>spans.forEach(s=>s.classList.remove("on")), 250);
+          }
+        }
+        else if(ev.type==="progress"){
+          const nm = ev.image.replace(/^\d{8}-\d{6}_[0-9a-f]{6}_/,"");
+          $("#stage").textContent = `Inspecting image ${ev.index} of ${ev.total} · ${nm.replace(/^.*_frame-/,"frame ")}`;
+          $("#scan-badge").textContent = `Scanning ${ev.index}/${ev.total}`;
+          $("#scan-fill").style.width = (20 + 75*(ev.index-1)/ev.total) + "%";
+          const u = queueUrls[nm]; if(u){ $("#scan-img").src = u; $("#scan-img").style.visibility = "visible"; }
+        }
+        else if(ev.type==="error"){ toast(ev.message); S.log.push("ERROR: "+ev.message); }
+        else if(ev.type==="done"){ results = ev.results; if(!results.length) failed = `The model finished with exit code ${ev.returncode} but produced no predictions.`; }
+      }
+    }
+    $("#scan-fill").style.width = "100%";
+  }catch(err){ failed = err.message; }
+  clearInterval(tick);
+  S.running = false;
+  btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Inspect images</span>`;
+
+  if(results.length){
+    const ids = new Set(results.map(r=>r.id));
+    S.results = results.concat(S.results.filter(r=>!ids.has(r.id))); S.current = 0;
+    S.queue = []; renderQueue();
+    renderResults();
+    await loadHistory();
+    toast(`${results.length} image${results.length>1?"s":""} inspected`);
+  } else {
+    renderQueue();
+    const tail = S.log.slice(-40).join("\n");
+    $("#errbox").innerHTML = `<h3>The inspection couldn't be completed</h3>
+      <p class="muted">${esc(failed || "Unknown error")}</p>
+      ${tail ? `<details><summary>Technical details</summary><pre>${esc(tail)}</pre></details>` : ""}
+      ${S.results.length ? `<button class="btn-ghost" style="margin-top:14px" id="back">Back to results</button>` : ""}`;
+    show("errbox");
+    if($("#back")) $("#back").onclick = renderResults;
+  }
+}
+
+/* ------------------------------------------------------------ results */
+const COLS = ["Damage state","Damage level","Damage type","Collapse mode","Spalling condition","Component type"];
+function batchHTML(){
+  const n = S.results.length;
+  if(n < 2) return `<div class="batch" style="padding-bottom:16px"><div class="batch-h"><h3>Inspection result</h3>
+      <span class="muted" style="font-size:12.5px">Add more images to compare buildings side by side.</span>
+      <div class="sp"><button class="btn-ghost" id="bclear">Clear</button></div></div></div>`;
+  const cnt = l => S.results.filter(r=>r.assessment.level===l).length;
+  const rows = S.results.map((r,i) => {
+    const p = Object.fromEntries(r.predictions.map(x=>[x.task,x]));
+    return `<tr data-i="${i}" class="${i===S.current?"active":""}">
+      <td><img class="th" src="/uploads/${encodeURIComponent(r.image)}" alt="" loading="lazy"></td>
+      <td><div class="nm" title="${esc(displayName(r))}">${esc(displayName(r))}</div></td>
+      <td><span class="pill ${r.assessment.level}">${PRIORITY_LABEL[r.assessment.level]}</span></td>
+      ${COLS.map(c => p[c] ? `<td>${esc(p[c].label)}<span class="cf">${pct(p[c].confidence)}</span></td>` : "<td>–</td>").join("")}
+      <td class="num">${pct(r.assessment.average_confidence)}</td></tr>`;
+  }).join("");
+  return `<div class="batch">
+    <div class="batch-h"><h3>${n} buildings compared</h3>
+      ${["high","medium","low"].map(l => cnt(l) ? `<span class="pill ${l}">${cnt(l)} ${l}</span>` : "").join("")}
+      <div class="sp"><button class="btn-ghost" id="bcsv">Export CSV</button><button class="btn-ghost" id="bclear">Clear</button></div></div>
+    <div class="btable-wrap"><table class="btable"><thead><tr><th></th><th>Image</th><th>Priority</th>${COLS.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Avg conf.</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="muted" style="font-size:12px;margin:9px 0 12px">Click a row (or use ← →) to open that image's full inspection below.</p>
+  </div>
+  <div class="navbar"><button id="prev" ${S.current===0?"disabled":""} aria-label="Previous image">‹</button>
+    <span class="pos">Image ${S.current+1} of ${n}</span>
+    <button id="next" ${S.current===n-1?"disabled":""} aria-label="Next image">›</button></div>`;
+}
+
+function ring(v){
+  const r = 34, c = 2*Math.PI*r;
+  return `<div class="ring"><svg width="84" height="84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--violet-soft)" stroke-width="9"/>
+    <circle cx="42" cy="42" r="${r}" fill="none" stroke="url(#ringg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v)}"/>
+    <defs><linearGradient id="ringg"><stop offset="0" stop-color="#6B46FF"/><stop offset="1" stop-color="#0BB5D1"/></linearGradient></defs></svg>
+    <span class="v">${pct(v)}</span></div>`;
+}
+
+function renderResults(){
+  const R = S.results[S.current]; if(!R){ show("empty"); return; }
+  const A = R.assessment, preds = Object.fromEntries(R.predictions.map(p=>[p.task,p]));
+  const top = R.predictions.reduce((a,p)=> p.confidence>a.confidence ? p : a);
+  let groupss;
+  console.log(R);
+  console.log(A);
+  console.log(top);
+  if (preds[GROUPS[0].tasks[0]].label == "Damaged") {
+    groupss = GROUPS.map(g => `
+      <div class="group">
+        <h4><i style="background:${g.color}"></i><span class="eyebrow">${g.name}</span></h4>
+        <div class="tasks">${g.tasks.filter(t=>preds[t]).map(t => taskCard(preds[t])).join("")}</div>
+      </div>`).join("");
+  } else {
+    let g = GROUPS[0];
+    groupss = `
+      <div class="group">
+        <h4><i style="background:${g.color}"></i><span class="eyebrow">${g.name}</span></h4>
+        <div class="tasks">${taskCard(preds[g.tasks[0]])}</div>
+      </div>`;
+  }
+
+  const groups = groupss;
+
+  $("#result-view").innerHTML = `
+    ${batchHTML()}
+    <div class="r-head">
+      <div class="photo">
+        <img src="/uploads/${encodeURIComponent(R.image)}" alt="Inspected image">
+        <span class="lvltag" style="background:${LEVEL_COLOR[A.level]}">${PRIORITY_LABEL[A.level]}</span>
+        <span class="tag">${esc(displayName(R))}</span>
+      </div>
+      <div class="verdict">
+        <div class="priority ${A.level}">
+          <div class="pic">${LEVEL_ICON[A.level]}</div>
+          <div><div class="lvl">Inspection result</div>
+          <h3>${esc(A.title)}</h3>
+          <ul>${A.reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul></div>
+        </div>
+        <div class="stats">
+          ${ring(A.average_confidence)}
+          <div class="mini">
+            <div><span>Average confidence</span><b>${pct(A.average_confidence)}</b></div>
+            <div><span>Most certain</span><b>${esc(top.label)} · ${pct(top.confidence)}</b></div>
+            <div><span>Below 60% confidence</span><b style="color:${A.low_confidence.length?"#B07400":"inherit"}">${A.low_confidence.length} of ${R.predictions.length}</b></div>
+          </div>
+        </div>
+        <div class="r-actions">
+          <button class="btn-ghost" id="print"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Print / PDF report</button>
+          <button class="btn-ghost" id="dl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download JSON</button>
+        </div>
+        <div class="rule-note">${fmtTime(R.time)}${R.mode==="simulation"?" · <b style='color:#8A5A00'>SIMULATED RESULT</b>":""}<br>
+          Priority rule: collapse or heavy damage → high; damaged, moderate damage, spalling or shear/combined damage → medium. Each task has its own model, so results can disagree.</div>
+      </div>
+    </div>
+    <div class="groups">${groups}</div>`;
+  show("result-view");
+  bindBatch();
+  $("#print").onclick = () => { $("#print-date").textContent = new Date().toLocaleString(); window.print(); };
+  $("#dl").onclick = () => {
+    const blob = new Blob([JSON.stringify(R, null, 2)], {type:"application/json"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = R.original_name.replace(/\.\w+$/,"") + "_inspection.json"; a.click();
+  };
+  requestAnimationFrame(()=> requestAnimationFrame(()=> $$(".meter .fill").forEach(f => f.style.width = f.dataset.w)));
+}
+
+function bindBatch(){
+  $$(".btable tbody tr").forEach(tr => tr.onclick = () => { S.current = +tr.dataset.i; renderResults(); $(".r-head").scrollIntoView({behavior:"smooth", block:"start"}); });
+  const go = d => { S.current = Math.min(S.results.length-1, Math.max(0, S.current+d)); renderResults(); };
+  if($("#prev")) $("#prev").onclick = () => go(-1);
+  if($("#next")) $("#next").onclick = () => go(1);
+  $("#bclear").onclick = () => { S.results = []; S.current = 0; show("empty"); };
+  if($("#bcsv")) $("#bcsv").onclick = () => {
+    const titles = TASK_NAMES;
+    const head = ["image","time","priority",...titles.flatMap(t=>[t, t+" confidence"]),"average confidence"];
+    const q = v => `"${String(v).replace(/"/g,'""')}"`;
+    const lines = [head.map(q).join(",")].concat(S.results.map(r => {
+      const p = Object.fromEntries(r.predictions.map(x=>[x.task,x]));
+      return [displayName(r), r.time, r.assessment.level, ...titles.flatMap(t=>[p[t]?.label ?? "", p[t] ? p[t].confidence.toFixed(2) : ""]), r.assessment.average_confidence.toFixed(3)].map(q).join(",");
+    }));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"})); a.download = "building_inspections.csv"; a.click();
+  };
+}
+document.addEventListener("keydown", e => {
+  if($("#view-analyze").classList.contains("hidden") || S.results.length<2 || $("#result-view").classList.contains("hidden") || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(e.key==="ArrowRight" && S.current<S.results.length-1){ S.current++; renderResults(); }
+  if(e.key==="ArrowLeft" && S.current>0){ S.current--; renderResults(); }
+});
+
+function taskCard(p){
+  const acc = accFor(p.task), weak = acc!==null && acc < 0.65, low = p.confidence < 0.6;
+  return `<div class="task ${low?"lowconf":""}">
+    <div class="top"><span class="name">${esc(p.task)}</span><span class="num">Task ${p.number}</span></div>
+    <div class="label">${esc(p.label)}</div>
+    <div class="meter"><div class="track"><div class="fill" data-w="${p.confidence*100}%" style="width:0;background:${confColor(p.confidence)}"></div></div><span class="pct">${pct(p.confidence)}</span></div>
+    <div class="chips">${p.classes.map(c=>`<span class="chip ${c===p.label?"on":""}">${esc(c)}</span>`).join("")}</div>
+    ${acc!==null ? `<div class="acc ${weak?"weak":""}">${weak?"⚠":"✓"} Model accuracy ${pct(acc)}${weak?" · treat with caution":""}</div>` : ""}
+  </div>`;
+}
+
+/* ------------------------------------------------------------ history */
+async function loadHistory(){
+  S.history = await (await fetch("/api/history")).json();
+  $("#hist-count").textContent = S.history.length;
+  updateKPIs();
+  if(!$("#view-history").classList.contains("hidden")) renderHistory();
+}
+function renderHistory(){
+  const q = $("#hsearch").value.toLowerCase();
+  const items = S.history.filter(h => (S.hfilter==="all" || h.assessment.level===S.hfilter) &&
+    (!q || displayName(h).toLowerCase().includes(q) || h.predictions.some(p=>p.label.toLowerCase().includes(q))));
+  $("#hempty").classList.toggle("hidden", items.length>0);
+  $("#hgrid").innerHTML = items.map(h => {
+    const ds = h.predictions.find(p=>p.task==="Damage state"), dl = h.predictions.find(p=>p.task==="Damage level");
+    return `<div class="card hcard" data-id="${h.id}">
+      <img src="/uploads/${encodeURIComponent(h.image)}" alt="" loading="lazy">
+      <button class="del" data-del="${h.id}" title="Delete"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="pointer-events:none"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      <div class="b">
+        <div class="t" title="${esc(displayName(h))}">${esc(displayName(h))}</div>
+        <div class="s">${fmtTime(h.time)}</div>
+        <div class="pills">
+          <span class="pill ${h.assessment.level}">${PRIORITY_LABEL[h.assessment.level]}</span>
+          ${ds?`<span class="pill plain">${esc(ds.label)}</span>`:""}${dl?`<span class="pill plain">${esc(dl.label)}</span>`:""}
+          ${h.mode==="simulation"?`<span class="pill plain">simulated</span>`:""}
+        </div>
+      </div></div>`;
+  }).join("");
+  $$(".hcard").forEach(c => c.onclick = e => {
+    if(e.target.dataset.del){ e.stopPropagation(); fetch("/api/history/"+e.target.dataset.del,{method:"DELETE"}).then(loadHistory); return; }
+    const h = S.history.find(x=>x.id===c.dataset.id);
+    const i = S.results.findIndex(r=>r.id===h.id);
+    if(i>=0) S.current = i; else { S.results.unshift(h); S.current = 0; }
+    showView("analyze"); renderResults(); $("#results").scrollIntoView({behavior:"smooth"});
+  });
+}
+$("#hsearch").oninput = renderHistory;
+$$("#hfilters button").forEach(b => b.onclick = () => { S.hfilter=b.dataset.f; $$("#hfilters button").forEach(x=>x.classList.toggle("active",x===b)); renderHistory(); });
+$("#hclear").onclick = async () => { if(!confirm("Delete all saved inspections?")) return; await fetch("/api/history",{method:"DELETE"}); loadHistory(); };
+
+/* ------------------------------------------------------------ model performance */
+function renderModel(){
+  const M = S.status?.metrics || [];
+  if(!M.length) return;
+  const total = M.reduce((a,r)=>a+r.test_images,0);
+  const meanAcc = M.reduce((a,r)=>a+r.accuracy,0)/M.length;
+  const best = M.reduce((a,r)=> r.accuracy>a.accuracy ? r : a);
+  const kp = (ic,bg,col,v,k) => `<div class="card kpi"><div class="ic" style="background:${bg};color:${col}">${ic}</div><div><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div></div>`;
+  $("#kpis").innerHTML =
+    kp(`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>`,"var(--violet-soft)","var(--violet)",M.length,"Classification tasks") +
+    kp(`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>`,"var(--cyan-soft)","var(--cyan)",total.toLocaleString(),"Test images evaluated") +
+    kp(`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>`,"var(--amber-soft)","var(--amber)",pct(meanAcc),"Mean accuracy") +
+    kp(`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>`,"var(--green-soft)","var(--green)",pct(best.accuracy),"Best: " + best.title);
+  $("#mtable").innerHTML = `<tr><th>Task</th><th class="n">Test images</th><th>Accuracy</th><th>Macro F1</th></tr>` +
+    M.map(r => `<tr class="row ${r.task===S.task?"sel":""}" data-t="${r.task}">
+      <td><b>${r.task}.</b> ${esc(r.title)}</td>
+      <td class="n">${r.test_images.toLocaleString()}</td>
+      <td><div class="hbar"><div class="t"><i style="width:${r.accuracy*100}%;background:var(--violet)"></i></div><span>${(r.accuracy*100).toFixed(1)}%</span></div></td>
+      <td><div class="hbar"><div class="t"><i style="width:${r.macro_f1*100}%;background:var(--cyan)"></i></div><span>${r.macro_f1.toFixed(3)}</span></div></td>
+    </tr>`).join("");
+  $$("#mtable tr.row").forEach(tr => tr.onclick = () => { S.task = +tr.dataset.t; renderModel(); });
+  renderDetail();
+}
+$$("#dseg button").forEach(b => b.onclick = () => { S.artifact=b.dataset.a; $$("#dseg button").forEach(x=>x.classList.toggle("active",x===b)); renderDetail(); });
+async function renderDetail(){
+  const t = (S.status.tasks||[]).find(x=>x.number===S.task); if(!t) return;
+  $("#d-title").textContent = `Task ${t.number} · ${t.title}`;
+  const has = S.status.artifacts?.[t.number]?.[S.artifact];
+  const url = `/runs-file/${t.number}/${S.artifact}?runs_dir=${encodeURIComponent(S.status.runs_dir)}`;
+  const classes = `<div class="chips" style="margin-bottom:12px">${t.classes.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`;
+  const body = $("#dbody");
+  if(!has){ body.innerHTML = classes + `<div class="noart">This chart isn't available yet for this task.</div>`; return; }
+  if(S.artifact.endsWith(".png")) body.innerHTML = classes + `<img src="${url}" alt="${esc(S.artifact)}">`;
+  else { const txt = await (await fetch(url)).text(); body.innerHTML = classes + `<pre>${esc(txt)}</pre>`; }
+}
+
+/* ------------------------------------------------------------ init */
+loadStatus().then(loadHistory);
+renderQueue();
+</script>
+</body>
+</html>

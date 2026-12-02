@@ -1,3 +1,13 @@
+# Dashboard
+dashboard/.venv
+dashboard/uploads
+dashboard/history.json
+
+# Dataset arrays and training outputs
+data/
+runs/
+*.npy
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
